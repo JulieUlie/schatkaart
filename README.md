@@ -31,6 +31,12 @@ A polish release:
 | `site/js/db.js` | The collection lives in the visitor's own browser (IndexedDB). Several **profiles** can share one device, each with its own collection and pile. |
 | `site/js/sync.js` + `src/worker.js` | Optional sync between someone's own devices with a random 20-character code. The collection is encrypted with AES-GCM in the browser; the Worker only stores the encrypted blob in KV under a hash of the code. No accounts and no sharing between people. |
 
+## Why it is built this way
+
+- **Everything runs on the phone:** edge detection and OCR run in the browser, so no photos leave the device and there are no server costs per scan.
+- **A local card index:** matching the read number and name against a cached list of every card is faster and more reliable than a fuzzy online search, and works on a weak connection at a yard sale.
+- **Collection in the browser, sync optional and encrypted:** there are no accounts to manage. The server only ever sees an encrypted blob, so it never learns what is in a collection.
+
 ## Tests
 
 Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright starts a local copy with `wrangler dev` and an empty local KV, so the sync tests never touch real sync data. Card data and prices from TCGdex, and the second card source, are faked in the browser tests (`tests/support/tcgdex.ts`, modelled on real TCGdex answers), so the tests are predictable and need no third party.
