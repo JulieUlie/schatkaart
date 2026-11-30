@@ -8,6 +8,10 @@ every print with the same name so you can pick the exact set and number. Since v
 
 Made for yard sales (scan a stack onto the **pile** and see its total) and for sorting a **collection**.
 
+## What changed in v5 (30 Nov 2026): mobile polish
+
+No sideways scroll, and on touch screens the stepper and colour-picker buttons go from 32-34px to 44px.
+
 ## What's new in v4 (23 Nov 2026)
 
 A polish release:

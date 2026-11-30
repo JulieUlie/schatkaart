@@ -689,3 +689,9 @@ dialog.sheet::backdrop { background: rgba(30, 16, 46, .5); backdrop-filter: blur
 .artgroup h4 { margin: 0 0 8px; font-size: 15px; }
 .vkind { display: block; font-size: 12px; line-height: 1.3; opacity: .8; margin-top: 2px; }
 .vnum .numtag + .numtag { margin-left: 4px; }
+
+/* Touch refinements: 44px tap targets on coarse pointers, no sideways page scroll */
+html, body { overflow-x: hidden; }
+@media (pointer: coarse) {
+  .stepper button, .color-row button { width: 44px; height: 44px; }
+}
