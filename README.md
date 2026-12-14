@@ -43,6 +43,8 @@ A polish release:
 
 ## Tests
 
+GitHub Actions (`.github/workflows/tests.yml`) runs the whole suite on every push, against a local copy of the app.
+
 Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright starts a local copy with `wrangler dev` and an empty local KV, so the sync tests never touch real sync data. Card data and prices from TCGdex, and the second card source, are faked in the browser tests (`tests/support/tcgdex.ts`, modelled on real TCGdex answers), so the tests are predictable and need no third party.
 
 | Layer | Folder | What it covers |
