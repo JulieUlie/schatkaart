@@ -28,7 +28,7 @@ No build step: `site/` is served as-is (plain ES modules, no bundler). Camera ne
 
 ## Tests
 
-Playwright + TypeScript in `tests/` (`api`, `logic`, `ui`; ~87 tests). The webServer wipes `.wrangler/test-state` and runs `wrangler dev --persist-to .wrangler/test-state`, so tests never touch real KV. TCGdex and the extra-card source are faked via `page.route` in `tests/support/tcgdex.ts` with fixtures in `tests/fixtures/tcgdex/`. Config: locale `en-GB` (prices like `€327.41`), service workers blocked, reduced motion, Google Fonts blocked. axe accessibility scans in UI tests. Known `test.fail`: detector's worst corner is 5.5% off on the binder photo (limit 5%) — keep it visible, don't loosen the threshold.
+Playwright + TypeScript in `tests/` (`api`, `logic`, `ui`, `formats`; ~100 tests). The webServer wipes `.wrangler/test-state` and runs `wrangler dev --persist-to .wrangler/test-state`, so tests never touch real KV. TCGdex and the extra-card source are faked via `page.route` in `tests/support/tcgdex.ts` with fixtures in `tests/fixtures/tcgdex/`. Config: locale `en-GB` (prices like `€327.41`), service workers blocked, reduced motion, Google Fonts blocked. axe accessibility scans in UI tests. Known `test.fail`: detector's worst corner is 5.5% off on the binder photo (limit 5%) — keep it visible, don't loosen the threshold.
 
 ## Conventions
 

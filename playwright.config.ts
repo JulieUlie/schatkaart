@@ -25,6 +25,8 @@ export default defineConfig({
     { name: 'logic', testDir: './tests/logic', use: { ...devices['Desktop Chrome'] } },
     { name: 'chromium', testDir: './tests/ui', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', testDir: './tests/ui', grep: /@mobile/, use: { ...devices['Pixel 7'] } },
+    // Screen formats: the most used phones, tablets and desktop screens (tests/formats/formats.ts), in Chromium.
+    { name: 'formats', testDir: './tests/formats' },
   ],
   webServer: {
     command: `node -e "require('fs').rmSync('.wrangler/test-state',{recursive:true,force:true})" && npx wrangler dev --port ${PORT} --ip 127.0.0.1 --persist-to .wrangler/test-state`,

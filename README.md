@@ -43,6 +43,8 @@ A polish release:
 
 ## Tests
 
+**Screen formats (16 Dec 2026, 13 tests in `tests/formats/`):** The welcome window, the scan screen, search and the card sheet opens on the most used phones (Galaxy S24, iPhone SE, iPhone 15, Pixel 7, iPhone 15 Pro Max), tablets (iPad Mini, iPad upright and sideways) and desktop screens (1366×768 laptop, Full HD at 125% scaling, MacBook Air, Full HD, QHD). Screen by screen from top to bottom, each test checks that nothing scrolls sideways, no heading, button, link or form field is cut off at the edge, and on touch screens every button and field meets the WCAG 2.2 target size (24 px, or far enough from its neighbours). All 13 passed on the first run.
+
 GitHub Actions (`.github/workflows/tests.yml`) runs the whole suite on every push, against a local copy of the app.
 
 Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright starts a local copy with `wrangler dev` and an empty local KV, so the sync tests never touch real sync data. Card data and prices from TCGdex, and the second card source, are faked in the browser tests (`tests/support/tcgdex.ts`, modelled on real TCGdex answers), so the tests are predictable and need no third party.
@@ -54,7 +56,7 @@ Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright start
 | Detector | `tests/logic/detect.spec.ts` | Card-edge detection on the real binder photo in `test/fixtures` (corner error must stay under 5% of the card width) |
 | UI | `tests/ui/` | Welcome window, search, the pile and its total, undo, price source, collection, JSON/CSV export and import on a second device, camera errors, axe accessibility scans (empty and with a card found), and the v4 regressions: no sideways scroll, start-screen buttons not covered, toasts off the menu, prices from the other market in their own currency, radio groups by keyboard, a failed price refresh |
 
-87 tests (v4 added 13), stable over repeated runs. Google Fonts are blocked in the browser tests, so a slow font server cannot hold up the page load. One known deviation is kept visible as `test.fail`: the detector's worst corner is 5.5% off on the binder photo, just over the 5% limit.
+100 tests (v4 added 13, the screen formats another 13), stable over repeated runs. Google Fonts are blocked in the browser tests, so a slow font server cannot hold up the page load. One known deviation is kept visible as `test.fail`: the detector's worst corner is 5.5% off on the binder photo, just over the 5% limit.
 
 ## Run locally
 
