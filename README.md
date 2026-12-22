@@ -41,6 +41,10 @@ A polish release:
 - **A local card index:** matching the read number and name against a cached list of every card is faster and more reliable than a fuzzy online search, and works on a weak connection at a yard sale.
 - **Collection in the browser, sync optional and encrypted:** there are no accounts to manage. The server only ever sees an encrypted blob, so it never learns what is in a collection.
 
+## Performance (22 Dec 2026)
+
+The JavaScript modules are preloaded side by side instead of being discovered one after the other, and the connection to the card database is opened early.
+
 ## Tests
 
 **Screen formats (16 Dec 2026, 13 tests in `tests/formats/`):** The welcome window, the scan screen, search and the card sheet opens on the most used phones (Galaxy S24, iPhone SE, iPhone 15, Pixel 7, iPhone 15 Pro Max), tablets (iPad Mini, iPad upright and sideways) and desktop screens (1366×768 laptop, Full HD at 125% scaling, MacBook Air, Full HD, QHD). Screen by screen from top to bottom, each test checks that nothing scrolls sideways, no heading, button, link or form field is cut off at the edge, and on touch screens every button and field meets the WCAG 2.2 target size (24 px, or far enough from its neighbours). All 13 passed on the first run.
