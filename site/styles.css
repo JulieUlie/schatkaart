@@ -25,6 +25,7 @@
   --line: 3px;
   --pop: 0 4px 0 var(--ink);
   --pop-lg: 0 6px 0 var(--ink);
+  --focus: #c42a62; /* the candy pink itself was too faint on cream and white */
   --font: 'Fredoka', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
   color-scheme: light;
 }
@@ -35,6 +36,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ink: #0b0614;
+    --focus: var(--pink);
     --text: #fff3e2;
     --muted: #c9b8e6;
     --paper: #1b1230;
@@ -51,7 +53,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --ink: #0b0614; --text: #fff3e2; --muted: #c9b8e6; --paper: #1b1230; --paper-dot: #261a40;
+  --ink: #0b0614; --focus: var(--pink); --text: #fff3e2; --muted: #c9b8e6; --paper: #1b1230; --paper-dot: #261a40;
   --card: #3b2c5e; --card-2: #31244f; --lilac-2: #4a3a70; --yellow-2: #5e4c1c; --pink-2: #5d2c48;
   --sky-2: #1f4a6b; --mint-2: #1c5446; --stars: 1; color-scheme: dark;
 }
@@ -108,7 +110,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .muted { color: var(--muted); }
 .tiny { font-size: .82rem; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
+:focus-visible { outline: 3px dashed var(--focus); outline-offset: 3px; }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 40; padding: 10px 18px; border: var(--line) solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--on-color); font-weight: 600; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
+.no-js { margin-bottom: 18px; font-weight: 600; }
 
 .app {
   max-width: 1180px;
@@ -251,6 +258,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 18px 18px 20px;
 }
 .panel-danger { background: var(--pink-2); }
+.panel-danger .muted { color: var(--text); }
 
 .sticker {
   display: inline-flex; align-items: center; gap: .3em; font-weight: 700; white-space: nowrap;
@@ -458,7 +466,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .tile:hover { transform: translateY(-3px) rotate(-1.2deg); }
 .tile:nth-child(even):hover { transform: translateY(-3px) rotate(1.2deg); }
-.tile:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
+.tile:focus-visible { outline: 3px dashed var(--focus); outline-offset: 3px; }
 .tile img, .tile .ph { width: 100%; aspect-ratio: 63 / 88; border-radius: 10px; border: 2px solid var(--ink); object-fit: cover; background: var(--lilac-2); }
 .tile .name { font-weight: 600; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile .meta { font-size: .78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: -4px; }
@@ -488,7 +496,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   word-break: break-all;
 }
 .sync-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.view-title { max-width: 760px; margin: 4px auto 14px; }
+@media (min-width: 900px) { .view-title { max-width: none; } }
+.seg-wide + .tiny { margin-top: 12px; }
 .about { font-size: .85rem; color: var(--muted); text-align: center; }
+.about .more { display: inline-block; padding: 4px 8px; font-weight: 600; }
 
 /* ---------- sheets (dialogs) ---------- */
 dialog.sheet {
@@ -571,7 +583,7 @@ dialog.sheet::backdrop { background: rgba(30, 16, 46, .5); backdrop-filter: blur
   padding: 7px; border: 2.5px solid var(--ink); border-radius: 16px; background: var(--card-2); transition: transform .15s;
 }
 .vcard:hover { transform: translateY(-2px) rotate(-1deg); }
-.vcard:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
+.vcard:focus-visible { outline: 3px dashed var(--focus); outline-offset: 3px; }
 .vcard.current { background: var(--yellow-2); box-shadow: 0 3px 0 var(--ink); }
 .vcard img, .vcard .ph { width: 100%; aspect-ratio: 63 / 88; object-fit: cover; border-radius: 8px; border: 2px solid var(--ink); background: var(--lilac-2); }
 .vcard .vset { display: flex; align-items: center; gap: 5px; font-size: .78rem; font-weight: 600; line-height: 1.15; }
@@ -596,6 +608,9 @@ dialog.sheet::backdrop { background: rgba(30, 16, 46, .5); backdrop-filter: blur
 .results .txt small { color: var(--muted); }
 
 /* profile editor */
+/* six buddies fill the row, so the window is as wide as they need */
+@media (min-width: 641px) { #profileDlg { max-width: 460px; } }
+.welcome p { text-wrap: balance; }
 .avatar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 54px)); gap: 8px; margin: 10px 0 14px; }
 .avatar-grid button {
   aspect-ratio: 1; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--card-2); font-size: 1.5rem; cursor: pointer; padding: 0;

@@ -6,6 +6,7 @@
 <title>Schatkaart</title>
 <meta name="description" content="Scan Pokémon cards with your camera, see what they're worth right away and keep your own collection, right in your browser.">
 <meta name="theme-color" content="#ffd23f">
+<link rel="canonical" href="https://schatkaart.julietous.workers.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Schatkaart">
 <meta property="og:title" content="Schatkaart">
@@ -32,7 +33,7 @@
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +51,7 @@
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
+<a class="skip" href="#content" id="skip">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -94,7 +96,8 @@
     </button>
   </header>
 
-  <main>
+  <main id="content" tabindex="-1">
+    <noscript><p class="panel no-js">Schatkaart needs JavaScript: the camera, the card reader and your collection all work inside your browser.</p></noscript>
     <!-- SCAN -->
     <section class="view" id="view-scan">
       <div class="scan-grid">
@@ -198,6 +201,7 @@
 
     <!-- SETTINGS -->
     <section class="view" id="view-settings" hidden>
+      <h1 class="view-title">Settings</h1>
       <div class="settings">
         <div class="panel">
           <h2>Profiles</h2>
@@ -263,6 +267,7 @@
           Card data, images and prices come from <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a> (Cardmarket and TCGplayer).
           Schatkaart is a fan project and is not affiliated with Nintendo, The Pokémon Company, Creatures or Game Freak.
         </p>
+        <p class="about"><a class="more" href="https://apps.julietous.workers.dev/">More apps</a></p>
       </div>
     </section>
   </main>

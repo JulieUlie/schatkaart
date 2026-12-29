@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Schatkaart</title>
+<meta name="description" content="This Schatkaart page does not exist. Go back to the Pokémon card scanner to scan cards and see what they are worth.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+  try {
+    var t = (JSON.parse(localStorage.getItem('schatkaart:settings') || '{}').theme) || 'auto';
+    if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.dataset.theme = 'dark';
+      document.querySelector('meta[name="theme-color"]').content = '#1b1230';
+    }
+  } catch (e) {}
+</script>
+<style>
+:root { --ink:#2b1d3f; --text:#2b1d3f; --muted:#6e5d84; --paper:#fff4dc; --dot:#ffe3a8; --card:#fff; --focus:#c42a62; color-scheme: light; }
+:root[data-theme="dark"] { --ink:#0b0614; --text:#fff3e2; --muted:#c9b8e6; --paper:#1b1230; --dot:#261a40; --card:#3b2c5e; --focus:#ff8fab; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 20px 16px;
+  font: 17px/1.4 'Fredoka', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif; color: var(--text);
+  background: var(--paper) radial-gradient(var(--dot) 2.6px, transparent 2.8px) 0 0 / 26px 26px;
+}
+main { width: 100%; max-width: 460px; padding: 28px 24px 30px; text-align: center; background: var(--card); border: 3px solid var(--ink); border-radius: 30px; box-shadow: 0 8px 0 var(--ink); }
+svg { width: 128px; height: 116px; }
+h1 { margin: 6px 0 8px; font-size: 1.6rem; line-height: 1.1; }
+p { margin: 0 0 20px; color: var(--muted); }
+a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ink); background: #ffd23f; color: #2b1d3f; font-weight: 600; text-decoration: none; }
+a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+a:focus-visible { outline: 3px dashed var(--focus); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 4 120 108" aria-hidden="true" stroke="#2b1d3f" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="36" cy="101" rx="10" ry="6" fill="#c96a26" stroke-width="4"/>
+    <ellipse cx="84" cy="101" rx="10" ry="6" fill="#c96a26" stroke-width="4"/>
+    <rect x="14" y="48" width="92" height="52" rx="14" fill="#f39c4a" stroke="none"/>
+    <path d="M27 48h11v52H27zM82 48h11v52H82z" fill="#d9772f" stroke="none"/>
+    <rect x="14" y="48" width="92" height="52" rx="14" fill="none" stroke-width="4"/>
+    <path d="M12 52V42C12 22 34 13 60 13S108 22 108 42V52Z" fill="#ffb066" stroke-width="4"/>
+    <rect x="50" y="42" width="20" height="20" rx="6" fill="#ffd23f" stroke-width="3.5"/>
+    <circle cx="60" cy="50" r="2.6" fill="#2b1d3f" stroke="none"/><path d="M60 51v5" stroke-width="2.6"/>
+    <circle cx="40" cy="78" r="9.5" fill="#fff" stroke-width="3.5"/><circle cx="80" cy="78" r="9.5" fill="#fff" stroke-width="3.5"/>
+    <g fill="#2b1d3f" stroke="none"><circle cx="41" cy="80" r="5"/><circle cx="79" cy="80" r="5"/></g>
+    <g fill="#ff8fab" stroke="none"><ellipse cx="27" cy="90" rx="6" ry="3.5"/><ellipse cx="93" cy="90" rx="6" ry="3.5"/></g>
+    <path d="M53 94q7-6 14 0" fill="none" stroke-width="3.5"/>
+  </svg>
+  <h1>No treasure at this address</h1>
+  <p>The link may be old or have a typo.</p>
+  <a href="/">Back to Schatkaart</a>
+</main>
+</body>
+</html>

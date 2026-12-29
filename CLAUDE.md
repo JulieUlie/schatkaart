@@ -18,7 +18,7 @@ No build step: `site/` is served as-is (plain ES modules, no bundler). Camera ne
 
 ## Architecture
 
-- `src/worker.js` — Cloudflare Worker. Everything outside `/api/*` goes to `env.ASSETS` (`./site`). API: `GET /api/health`, and `GET|PUT|DELETE /api/sync/<sha256 hex>` storing `{rev, updatedAt, box:{iv,ct}}` in KV key `c:<hash>`. PUT needs `baseRev` == current rev (else 409 `conflict`), max 8 MB (413). The Worker never sees the sync code or plaintext.
+- `src/worker.js` — Cloudflare Worker. `/api/*` always reaches the Worker first (`run_worker_first`); everything else is a file from `./site`, and unknown addresses get `site/404.html` with status 404. API: `GET /api/health`, and `GET|PUT|DELETE /api/sync/<sha256 hex>` storing `{rev, updatedAt, box:{iv,ct}}` in KV key `c:<hash>`. PUT needs `baseRev` == current rev (else 409 `conflict`), max 8 MB (413). The Worker never sees the sync code or plaintext.
 - `site/js/app.js` — UI, routing, state, sheets/dialogs, pile/collection, profiles, settings (large single file).
 - `detect.js` — live card-edge detection (scanline edge points, RANSAC per side, corners) + perspective warp. Debug page: `test/detect.html`, fixture photo in `test/fixtures/`.
 - `recognize.js` — Tesseract.js (from cdn.jsdelivr.net) OCR of collector number + name, matched to the local card index; image comparison ranks candidates / groups same-art prints.
@@ -28,12 +28,14 @@ No build step: `site/` is served as-is (plain ES modules, no bundler). Camera ne
 
 ## Tests
 
-Playwright + TypeScript in `tests/` (`api`, `logic`, `ui`, `formats`; ~100 tests). The webServer wipes `.wrangler/test-state` and runs `wrangler dev --persist-to .wrangler/test-state`, so tests never touch real KV. TCGdex and the extra-card source are faked via `page.route` in `tests/support/tcgdex.ts` with fixtures in `tests/fixtures/tcgdex/`. Config: locale `en-GB` (prices like `€327.41`), service workers blocked, reduced motion, Google Fonts blocked. axe accessibility scans in UI tests. Known `test.fail`: detector's worst corner is 5.5% off on the binder photo (limit 5%) — keep it visible, don't loosen the threshold.
+Playwright + TypeScript in `tests/` (`api`, `logic`, `ui`, `formats`; 111 tests). The webServer wipes `.wrangler/test-state` and runs `wrangler dev --persist-to .wrangler/test-state`, so tests never touch real KV. TCGdex and the extra-card source are faked via `page.route` in `tests/support/tcgdex.ts` with fixtures in `tests/fixtures/tcgdex/`. Config: locale `en-GB` (prices like `€327.41`), service workers blocked, reduced motion, Google Fonts blocked. axe accessibility scans in UI tests. Known `test.fail`: detector's worst corner is 5.5% off on the binder photo (limit 5%) — keep it visible, don't loosen the threshold.
 
 ## Conventions
 
 - Collections stay in the visitor's browser; no accounts, no server-side plaintext, no photo uploads. Keep it that way.
 - Prices from another market are shown in their own currency and kept out of the total (v4 fix) — don't mix currencies.
+- The hash picks the view (`#scan`, `#collection`, `#settings`), so never use plain `#id` links; the skip link moves the focus in `app.js`. Each view has its own h1.
+- `icon-192.png`, `icon-512.png` and `apple-touch-icon.png` are rendered from `site/icon.svg`; redo them when it changes.
 - Phone-first: no horizontal scroll, 44px touch targets, toasts top on phone / bottom-right on wide screens, radio groups are keyboard-navigable. New UI needs to pass the axe scans.
 - Code comments and README in English; `wrangler.jsonc` comments in Dutch. Version history lives in README "What's new" sections; add one per release.
 - Release flow (portfolio-wide): update entry in `apps/portal/site/apps.json`, push to its GitHub repo, Discord post — handled by the parent repo's workflow, not from this folder.

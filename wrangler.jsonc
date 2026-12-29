@@ -13,7 +13,10 @@
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Onbekende adressen krijgen site/404.html met status 404; /api/* gaat altijd eerst naar de Worker.
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
   "kv_namespaces": [
     { "binding": "SYNC", "id": "7081772f1dd440a99b4bebc43dba8cc9" }

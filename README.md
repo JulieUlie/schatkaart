@@ -8,6 +8,14 @@ every print with the same name so you can pick the exact set and number. Since v
 
 Made for yard sales (scan a stack onto the **pile** and see its total) and for sorting a **collection**.
 
+## What changed on 29 Dec 2026
+
+- The welcome window is as wide as its buddies need on a laptop.
+- Settings has a title and a "More apps" link at the bottom, and the text in the red "Clean up" box is easier to read.
+- The home-screen icon is a PNG (iPhones ignore SVG icons), so it no longer shows as a page thumbnail.
+- An unknown address shows a page with a sad Schatje and the way back.
+- For keyboards: a skip link past the menu and a darker focus outline.
+
 ## What changed in v5 (30 Nov 2026): mobile polish
 
 No sideways scroll, and on touch screens the stepper and colour-picker buttons go from 32-34px to 44px.
@@ -45,6 +53,8 @@ A polish release:
 
 The JavaScript modules are preloaded side by side instead of being discovered one after the other, and the connection to the card database is opened early.
 
+The first visit downloads about 2.4 MB, and nearly all of that is the TCGdex card list. Scanning needs the whole list on the device, so it is fetched right away and kept for three days; the app's own files are about 130 kB compressed.
+
 ## Tests
 
 **Screen formats (16 Dec 2026, 13 tests in `tests/formats/`):** The welcome window, the scan screen, search and the card sheet opens on the most used phones (Galaxy S24, iPhone SE, iPhone 15, Pixel 7, iPhone 15 Pro Max), tablets (iPad Mini, iPad upright and sideways) and desktop screens (1366×768 laptop, Full HD at 125% scaling, MacBook Air, Full HD, QHD). Screen by screen from top to bottom, each test checks that nothing scrolls sideways, no heading, button, link or form field is cut off at the edge, and on touch screens every button and field meets the WCAG 2.2 target size (24 px, or far enough from its neighbours). All 13 passed on the first run.
@@ -58,9 +68,10 @@ Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright start
 | Sync API | `tests/api/` | Storing and reading encrypted collections, revisions and conflicts between devices, what the server keeps, refused input, the 8 MB limit, delete |
 | Logic | `tests/logic/` | The app's own modules in the browser: text helpers, reading card numbers from OCR text, search (numbers, typos, the second source, Pocket cards left out), prices per variant and source, sync codes, merging, and end-to-end encrypted sync where the server never sees a card name |
 | Detector | `tests/logic/detect.spec.ts` | Card-edge detection on the real binder photo in `test/fixtures` (corner error must stay under 5% of the card width) |
-| UI | `tests/ui/` | Welcome window, search, the pile and its total, undo, price source, collection, JSON/CSV export and import on a second device, camera errors, axe accessibility scans (empty and with a card found), and the v4 regressions: no sideways scroll, start-screen buttons not covered, toasts off the menu, prices from the other market in their own currency, radio groups by keyboard, a failed price refresh |
+| Page | `tests/ui/site.spec.ts` | Head tags and icons, the 404 page, headers, one main heading per screen, the skip link, "More apps", the page without JavaScript, and axe with best-practice rules on every screen in light and dark |
+| UI | `tests/ui/app.spec.ts` | Welcome window, search, the pile and its total, undo, price source, collection, JSON/CSV export and import on a second device, camera errors, axe accessibility scans (empty and with a card found), and the v4 regressions: no sideways scroll, start-screen buttons not covered, toasts off the menu, prices from the other market in their own currency, radio groups by keyboard, a failed price refresh |
 
-100 tests (v4 added 13, the screen formats another 13), stable over repeated runs. Google Fonts are blocked in the browser tests, so a slow font server cannot hold up the page load. One known deviation is kept visible as `test.fail`: the detector's worst corner is 5.5% off on the binder photo, just over the 5% limit.
+111 tests (v4 added 13, the screen formats another 13, the page itself 11), stable over repeated runs. Google Fonts are blocked in the browser tests, so a slow font server cannot hold up the page load. One known deviation is kept visible as `test.fail`: the detector's worst corner is 5.5% off on the binder photo, just over the 5% limit.
 
 ## Run locally
 

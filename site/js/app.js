@@ -1526,6 +1526,8 @@ function route() {
   window.scrollTo({ top: 0 });
 }
 addEventListener('hashchange', route);
+// The hash picks the view, so the skip link moves the focus itself instead of changing the address.
+$('#skip').addEventListener('click', (e) => { e.preventDefault(); $('#content').focus(); });
 addEventListener('resize', () => { if (cam.on) sizeOverlay(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { syncSoon.flush(); return; }
