@@ -2,6 +2,15 @@
 
 Phone-first Pokémon card scanner (camera → edge detection → OCR → pick the exact print → price; "pile" for yard sales, "collection" for sorting). Live: https://schatkaart.julietous.workers.dev. User-facing docs and changelog: `README.md` (English). Fan project; card data/prices from TCGdex.
 
+## Purpose and customer needs
+
+Draft of 30 Dec 2026, inferred from the docs; not yet confirmed by the owner or tested with users. A change should serve the goal or a need below. If it does not, say so before building it. If it touches "Not for", ask first.
+
+- **Goal:** tell someone what a Pokémon card is worth while they are holding it.
+- **Customer:** yard-sale buyers with a stack of cards; collectors sorting at home.
+- **Needs:** speed; the exact print; an honest total; use on a phone with a weak connection.
+- **Not for:** storing photos or readable collections on a server, or adding up different currencies.
+
 ## Commands (run from `apps/schatkaart`)
 
 | Task | Command |
