@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schatkaart.julietous.workers.dev/sitemap.xml
